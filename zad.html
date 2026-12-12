@@ -1,0 +1,684 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ماموریت چوپان درستکار | فارسی دوم</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
+
+:root {
+ --navy:#102544;
+ --blue:#1769aa;
+ --cyan:#4dd0e1;
+ --gold:#ffca3a;
+ --green:#20a879;
+ --red:#e85d75;
+}
+
+* { box-sizing:border-box; }
+
+body {
+ margin:0;
+ font-family:Vazirmatn,Tahoma,sans-serif;
+ background:radial-gradient(circle at 15% 15%,#235b83,#102544 48%,#091629);
+ color:#14243a;
+ min-height:100vh;
+ padding:20px;
+}
+
+.wrap {
+ max-width:980px;
+ margin:auto;
+}
+
+.hero {
+ color:white;
+ text-align:center;
+ padding:22px 15px;
+ border:1px solid #ffffff30;
+ border-radius:26px;
+ background:linear-gradient(130deg,#174b70dd,#102544ee);
+ box-shadow:0 16px 40px #0005;
+}
+
+.badge {
+ display:inline-block;
+ background:var(--gold);
+ color:#25334a;
+ padding:6px 16px;
+ border-radius:30px;
+ font-weight:900;
+}
+
+h1 {
+ font-size:clamp(27px,5vw,45px);
+ margin:12px 0 4px;
+ font-weight:900;
+}
+
+.teacher {
+ font-weight:800;
+ color:#ffe08a;
+ margin-top:12px;
+}
+
+.stats {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+ margin:14px 0;
+}
+
+.stat {
+ background:white;
+ border-radius:17px;
+ padding:12px;
+ text-align:center;
+}
+
+.stat b {
+ display:block;
+ font-size:23px;
+ color:#1769aa;
+}
+
+.stat span {
+ font-size:12px;
+}
+
+.panel {
+ background:white;
+ border-radius:24px;
+ padding:25px;
+ box-shadow:0 14px 35px #0003;
+}
+
+.topline {
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ align-items:center;
+ flex-wrap:wrap;
+}
+
+.level {
+ background:#e8f6ff;
+ color:#1769aa;
+ border-radius:30px;
+ padding:7px 13px;
+ font-weight:800;
+}
+
+.progress {
+ height:11px;
+ background:#e8edf3;
+ border-radius:20px;
+ overflow:hidden;
+ flex:1;
+}
+
+.bar {
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#20a879,#4dd0e1);
+ transition:.3s;
+}
+
+.question {
+ font-size:23px;
+ font-weight:900;
+ line-height:1.8;
+ margin:20px 0;
+}
+
+.answers {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.answer {
+ border:2px solid #dce5ef;
+ background:#f8fbff;
+ border-radius:16px;
+ padding:15px;
+ text-align:right;
+ font:700 16px Vazirmatn,Tahoma;
+ cursor:pointer;
+ transition:.18s;
+ color:#20344c;
+ min-height:62px;
+}
+
+.answer:hover {
+ border-color:#4aa6d8;
+ transform:translateY(-2px);
+}
+
+.answer:disabled {
+ cursor:default;
+}
+
+.answer.correct {
+ background:#e4fbf1;
+ border-color:#20a879;
+ color:#08734d;
+}
+
+.answer.wrong {
+ background:#fff0f2;
+ border-color:#e85d75;
+ color:#b52f4a;
+}
+
+.feedback {
+ margin-top:15px;
+ border-radius:15px;
+ padding:13px;
+ display:none;
+ font-weight:700;
+ line-height:1.8;
+}
+
+.feedback.good {
+ display:block;
+ background:#e6fbf2;
+ color:#08734d;
+}
+
+.feedback.bad {
+ display:block;
+ background:#fff0f2;
+ color:#a52e48;
+}
+
+.actions {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-top:18px;
+ flex-wrap:wrap;
+}
+
+.btn {
+ border:0;
+ border-radius:14px;
+ padding:12px 22px;
+ font:800 15px Vazirmatn;
+ cursor:pointer;
+}
+
+.primary {
+ background:linear-gradient(120deg,#1769aa,#2196c9);
+ color:white;
+}
+
+.primary:disabled {
+ opacity:.4;
+ cursor:not-allowed;
+}
+
+.start,.result {
+ text-align:center;
+}
+
+.start .mascot,.trophy {
+ font-size:75px;
+}
+
+.start p,.result p {
+ line-height:2;
+ color:#5b6b7c;
+}
+
+.chips {
+ display:flex;
+ gap:8px;
+ justify-content:center;
+ flex-wrap:wrap;
+ margin:15px;
+}
+
+.chip {
+ background:#eef8ff;
+ color:#1769aa;
+ border-radius:30px;
+ padding:7px 12px;
+ font-size:12px;
+ font-weight:800;
+}
+
+.review {
+ background:#f4f8fc;
+ border-radius:15px;
+ padding:14px;
+ margin:15px 0;
+ text-align:right;
+}
+
+.footer {
+ text-align:center;
+ color:#c4d7e8;
+ font-size:12px;
+ padding:18px;
+}
+
+@media(max-width:600px) {
+ body {padding:10px}
+ .stats {grid-template-columns:repeat(2,1fr)}
+ .answers {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header class="hero">
+
+<span class="badge">🎮 بازی آموزشی تعاملی</span>
+
+<h1>🐑 ماموریت چوپان درستکار</h1>
+
+<p>قهرمان دهکده شو! بخوان، فکر کن و امتیاز جمع کن.</p>
+
+<div class="teacher">
+👨‍🏫 آموزگار: رحمان‌زاده
+</div>
+
+</header>
+
+<section class="stats">
+
+<div class="stat">
+<b id="score">۰</b>
+<span>امتیاز</span>
+</div>
+
+<div class="stat">
+<b id="qnum">۰ / ۴۰</b>
+<span>پرسش‌ها</span>
+</div>
+
+<div class="stat">
+<b id="streak">۰ 🔥</b>
+<span>پاسخ درست پیاپی</span>
+</div>
+
+<div class="stat">
+<b id="medal">🥉</b>
+<span>نشان قهرمانی</span>
+</div>
+
+</section>
+
+<main class="panel">
+
+<div id="welcome" class="start">
+
+<div class="mascot">🧭🐑</div>
+
+<h2>آماده‌ای وارد ماجراجویی شوی؟</h2>
+
+<p>
+در این بازی ۴۰ پرسش از درس پنجم فارسی دوم،
+«چوپان درستکار»، منتظر توست.
+با هر پاسخ درست امتیاز می‌گیری.
+</p>
+
+<div class="chips">
+<span class="chip">📚 درک مطلب</span>
+<span class="chip">🔤 واژه و مخالف</span>
+<span class="chip">🧩 جمع بستن با ها</span>
+<span class="chip">✍️ جمله‌سازی</span>
+<span class="chip">💡 درستکاری</span>
+</div>
+
+<button class="btn primary" onclick="startGame()">
+🚀 شروع ماموریت
+</button>
+
+</div>
+
+<div id="game" style="display:none">
+
+<div class="topline">
+
+<span class="level" id="level">
+مرحله ۱
+</span>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<b id="progressText">۰٪</b>
+
+</div>
+
+<div class="question" id="question"></div>
+
+<div class="answers" id="answers"></div>
+
+<div class="feedback" id="feedback"></div>
+
+<div class="actions">
+
+<span id="encourage">⭐ با دقت فکر کن!</span>
+
+<button class="btn primary" id="next"
+onclick="nextQuestion()" disabled>
+پرسش بعدی ←
+</button>
+
+</div>
+
+</div>
+
+<div class="result" id="result" style="display:none">
+
+<div class="trophy" id="trophy">🏆</div>
+
+<h2>ماموریت به پایان رسید!</h2>
+
+<p id="resultText"></p>
+
+<div class="review" id="review"></div>
+
+<button class="btn primary" onclick="restart()">
+🔁 بازی دوباره
+</button>
+
+</div>
+
+</main>
+
+<footer class="footer">
+طراحی آموزشی برای فارسی پایه دوم دبستان
+<br>
+درس پنجم: چوپان درستکار
+<br>
+با تلاش و درستکاری، قهرمان واقعی باش! 🌟
+</footer>
+
+</div>
+
+<script>
+
+const data = [
+
+["موضوع اصلی درس چیست؟",["راست‌گویی و درستکاری","مسابقه دویدن","ساختن خانه","شنا کردن"],0,"پیام اصلی درس، ارزش راست‌گویی و درستکاری است."],
+
+["چوپان درستکار چه ویژگی مهمی دارد؟",["امانت‌داری","تنبل بودن","بی‌نظمی","خودخواهی"],0,"فرد درستکار امانت‌دار است."],
+
+["اگر چیزی پیدا کنیم که مال ما نیست چه کنیم؟",["صاحبش را پیدا کنیم","آن را پنهان کنیم","بدون اجازه برداریم","آن را خراب کنیم"],0,"پیدا کردن صاحب وسیله نشانه امانت‌داری است."],
+
+["کدام رفتار نشانه راست‌گویی است؟",["گفتن حقیقت","بهانه‌تراشی","پنهان کردن اشتباه","تهمت زدن"],0,"راست‌گو حقیقت را می‌گوید."],
+
+["درستکار یعنی چه؟",["کسی که کار درست انجام می‌دهد","کسی که دروغ می‌گوید","کسی که بی‌نظمی می‌کند","کسی که دعوا می‌کند"],0,"درستکار کسی است که رفتار خوب دارد."],
+
+["مخالف زیاد چیست؟",["کم","بزرگ","بلند","دور"],0,"زیاد و کم مخالف‌اند."],
+
+["مخالف شب چیست؟",["روز","ماه","تاریکی","ستاره"],0,"شب و روز مخالف‌اند."],
+
+["مخالف راست‌گو چیست؟",["دروغ‌گو","مهربان","کوشا","آرام"],0,"راست‌گو و دروغ‌گو مخالف‌اند."],
+
+["مخالف بزرگ چیست؟",["کوچک","بلند","فراوان","سنگین"],0,"بزرگ و کوچک مخالف‌اند."],
+
+["مخالف بالا چیست؟",["پایین","بلند","آسمان","دور"],0,"بالا و پایین مخالف‌اند."],
+
+["جمع گوسفند چیست؟",["گوسفندها","گوسفندی","هاگوسفند","گوسفندانه"],0,"با افزودن ها جمع می‌بندیم."],
+
+["جمع کتاب چیست؟",["کتاب‌ها","هاکتاب","کتابی","کتابان"],0,"کتاب‌ها یعنی چند کتاب."],
+
+["کدام واژه جمع است؟",["درخت‌ها","درخت","درختی","درختک"],0,"درخت‌ها جمع درخت است."],
+
+["مفرد پرنده‌ها چیست؟",["پرنده","پرندگان‌ها","پرنده‌ای‌ها","هاپرنده"],0,"پرنده مفرد است."],
+
+["جمع دوست چیست؟",["دوست‌ها","هادوست","دوستی","دوستک"],0,"دوست‌ها یعنی چند دوست."],
+
+["گل‌ها یعنی چه؟",["چند گل","یک گل","بدون گل","رنگ گل"],0,"ها نشانه جمع است."],
+
+["جمع مداد چیست؟",["مدادها","ها‌مداد","مدادی","مدادک"],0,"مدادها یعنی چند مداد."],
+
+["جمع توپ چیست؟",["توپ‌ها","ها توپ","توپی","توپک"],0,"توپ‌ها یعنی چند توپ."],
+
+["کدام جمله درست است؟",["گوسفندها در دشت هستند.","گوسفندها درخت است.","گوسفندها می‌نویسد.","گوسفندها یک گوسفند است."],0,"جمله باید درست و روان باشد."],
+
+["در جمله چوپان مهربان است، کدام واژه صفت است؟",["مهربان","چوپان","است","در"],0,"مهربان ویژگی چوپان را بیان می‌کند."],
+
+["کدام جمله پرسشی است؟",["آیا چوپان راست‌گو بود؟","چوپان راست‌گو بود.","چوپان به دشت رفت.","گوسفندان آرام هستند."],0,"جمله پرسشی برای سؤال کردن است."],
+
+["برای پرسیدن مکان از چه واژه‌ای استفاده می‌کنیم؟",["کجا","چرا","چه","کی"],0,"کجا درباره مکان سؤال می‌کند."],
+
+["برای پرسیدن دلیل از چه واژه‌ای استفاده می‌کنیم؟",["چرا","کجا","چند","کی"],0,"چرا درباره دلیل سؤال می‌کند."],
+
+["کدام جمله مرتب است؟",["چوپان از گوسفندها مراقبت می‌کند.","مراقبت چوپان گوسفندها از می‌کند.","گوسفندها می چوپان مراقبت.","از می‌کند گوسفند چوپان."],0,"ترتیب درست واژه‌ها مهم است."],
+
+["هم‌معنی مهربان چیست؟",["با محبت","خشمگین","بی‌حوصله","ترسو"],0,"با محبت به مهربان نزدیک است."],
+
+["کدام رفتار نمونه امانت‌داری است؟",["پس دادن کتاب قرضی","نگه داشتن وسیله دیگران","انکار امانت","خراب کردن وسیله دوست"],0,"امانت را باید به صاحبش برگردانیم."],
+
+["ضرب‌المثل چیست؟",["جمله‌ای کوتاه با معنی پندآموز","داستان بلند","نام جانور","واژه بی‌معنی"],0,"ضرب‌المثل پندی کوتاه دارد."],
+
+["مفهوم از تو حرکت از خدا برکت چیست؟",["برای رسیدن به نتیجه باید تلاش کرد","باید همیشه استراحت کرد","بدون تلاش همه‌چیز آماده است","نباید کاری انجام داد"],0,"این ضرب‌المثل به تلاش تشویق می‌کند."],
+
+["اگر حقیقت را ندانیم چه کنیم؟",["بگوییم نمی‌دانیم","حدس خود را حقیقت بدانیم","داستان بسازیم","دیگری را متهم کنیم"],0,"صداقت یعنی حقیقت را بیان کنیم."],
+
+["کدام گزینه جمله کامل است؟",["چوپان به گوسفندان آب داد.","گوسفندان آب","به چوپان","آب گوسفندان"],0,"جمله کامل پیام روشنی دارد."],
+
+["مخالف خوب چیست؟",["بد","زیبا","شاد","پاک"],0,"خوب و بد مخالف‌اند."],
+
+["مخالف روشن چیست؟",["تاریک","نورانی","درخشان","سفید"],0,"روشن و تاریک مخالف‌اند."],
+
+["مخالف آهسته چیست؟",["تند","آرام","کم","نرم"],0,"تند مخالف آهسته است."],
+
+["مخالف داشت چیست؟",["نداشت","گرفت","برد","دید"],0,"داشت و نداشت مخالف‌اند."],
+
+["مخالف دوست چیست؟",["دشمن","یار","همراه","هم‌کلاسی"],0,"دشمن مخالف دوست است."],
+
+["اگر دوستت اشتباه کرد چه کنی؟",["با مهربانی راهنمایی‌اش کنم","مسخره‌اش کنم","دروغ بگویم","دعوا کنم"],0,"مهربانی و راهنمایی رفتار خوبی است."],
+
+["چرا مردم به انسان راست‌گو اعتماد می‌کنند؟",["چون حقیقت را می‌گوید","چون بلند حرف می‌زند","چون همیشه برنده است","چون زیاد می‌خندد"],0,"راست‌گویی باعث اعتماد می‌شود."],
+
+["وقتی قولی می‌دهیم چه کنیم؟",["به قولمان عمل کنیم","آن را فراموش کنیم","دیگران را سرزنش کنیم","قول تازه بدهیم"],0,"عمل به قول نشانه مسئولیت‌پذیری است."],
+
+["کدام کار نادرست است؟",["دروغ گفتن برای فرار از مسئولیت","کمک به دوست","پس دادن امانت","گفتن حقیقت"],0,"دروغ گفتن رفتار نادرستی است."],
+
+["بهترین پیام داستان چیست؟",["درستکاری باعث اعتماد و سربلندی می‌شود.","دروغ همیشه بهتر است.","امانت مهم نیست.","قول دادن فایده ندارد."],0,"درستکاری و راست‌گویی اعتماد می‌آورد."]
+
+];
+
+let index=0;
+let score=0;
+let streak=0;
+let answered=false;
+let wrong=[];
+
+function fa(n){
+ return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+}
+
+function startGame(){
+ document.getElementById('welcome').style.display='none';
+ document.getElementById('game').style.display='block';
+ showQuestion();
+}
+
+function showQuestion(){
+
+ answered=false;
+
+ let q=data[index];
+
+ document.getElementById('question').textContent=
+ (index+1)+'. '+q[0];
+
+ document.getElementById('answers').innerHTML='';
+
+ document.getElementById('feedback').className='feedback';
+
+ document.getElementById('next').disabled=true;
+
+ document.getElementById('qnum').textContent=
+ fa(index)+' / '+fa(data.length);
+
+ let pct=Math.round(index/data.length*100);
+
+ document.getElementById('bar').style.width=pct+'%';
+
+ document.getElementById('progressText').textContent=
+ fa(pct)+'٪';
+
+ document.getElementById('level').textContent=
+ index<10?'مرحله ۱: درک مطلب':
+ index<20?'مرحله ۲: واژه‌شناسی':
+ index<30?'مرحله ۳: جمع و دستور زبان':
+ 'مرحله ۴: قهرمان درستکاری';
+
+ q[1].forEach((a,i)=>{
+
+ let b=document.createElement('button');
+
+ b.className='answer';
+
+ b.textContent=['🅰️ ','🅱️ ','🅲️ ','🅳️ '][i]+a;
+
+ b.onclick=()=>choose(i,b);
+
+ document.getElementById('answers').appendChild(b);
+
+ });
+
+}
+
+function choose(choice,button){
+
+ if(answered)return;
+
+ answered=true;
+
+ let q=data[index];
+
+ let buttons=[...document.querySelectorAll('.answer')];
+
+ buttons.forEach((b,i)=>{
+
+ b.disabled=true;
+
+ if(i===q[2])b.classList.add('correct');
+
+ });
+
+ let fb=document.getElementById('feedback');
+
+ if(choice===q[2]){
+
+ score+=10;
+ streak++;
+
+ fb.className='feedback good';
+
+ fb.textContent='آفرین قهرمان! 🎉 پاسخ درست است. '+q[3];
+
+ }else{
+
+ streak=0;
+
+ button.classList.add('wrong');
+
+ fb.className='feedback bad';
+
+ fb.textContent='اشکالی ندارد! پاسخ درست: «'+q[1][q[2]]+'». '+q[3];
+
+ wrong.push({q:q[0],a:q[1][q[2]]});
+
+ }
+
+ document.getElementById('score').textContent=fa(score);
+
+ document.getElementById('streak').textContent=fa(streak)+' 🔥';
+
+ document.getElementById('medal').textContent=
+ score>=300?'🥇':score>=180?'🥈':'🥉';
+
+ document.getElementById('next').disabled=false;
+
+}
+
+function nextQuestion(){
+
+ if(!answered)return;
+
+ index++;
+
+ if(index>=data.length){
+ finish();
+ return;
+ }
+
+ showQuestion();
+
+}
+
+function finish(){
+
+ document.getElementById('game').style.display='none';
+
+ document.getElementById('result').style.display='block';
+
+ document.getElementById('bar').style.width='100%';
+
+ let pct=score/(data.length*10);
+
+ let title=pct>=.9?'استاد درستکاری!':
+ pct>=.7?'قهرمان دانا!':
+ pct>=.5?'ماجراجوی پرتلاش!':
+ 'شروع خوبی داشتی!';
+
+ document.getElementById('trophy').textContent=
+ pct>=.9?'🏆':
+ pct>=.7?'🥇':
+ pct>=.5?'🥈':'🌱';
+
+ document.getElementById('resultText').innerHTML=
+ title+'<br>امتیاز تو: <b>'+fa(score)+
+ ' از '+fa(data.length*10)+'</b>';
+
+ document.getElementById('review').innerHTML=
+ wrong.length?
+ '<b>📘 مرور پاسخ‌های اشتباه:</b><br>'+
+ wrong.map(x=>'• '+x.q+'<br>پاسخ: '+x.a).join('<br>'):
+ '🌟 فوق‌العاده! همه پرسش‌ها درست بود.';
+
+}
+
+function restart(){
+
+ index=0;
+ score=0;
+ streak=0;
+ wrong=[];
+
+ document.getElementById('score').textContent='۰';
+
+ document.getElementById('streak').textContent='۰ 🔥';
+
+ document.getElementById('medal').textContent='🥉';
+
+ document.getElementById('result').style.display='none';
+
+ document.getElementById('game').style.display='block';
+
+ showQuestion();
+
+}
+
+</script>
+
+</body>
+</html>
